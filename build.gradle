@@ -1,0 +1,38 @@
+plugins {
+	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}" apply false
+	id 'net.fabricmc.fabric-loom' version "${loom_version}" apply false
+}
+
+def mc = project.minecraft_version
+def obfuscated = mc.startsWith('1.')
+def javaVersion = obfuscated ? 21 : 25
+
+apply plugin: obfuscated ? 'net.fabricmc.fabric-loom-remap' : 'net.fabricmc.fabric-loom'
+
+version = "${project.mod_version}+${mc}"
+
+base {
+	archivesName = 'discordemojis'
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${mc}"
+	if (obfuscated) {
+		mappings loom.officialMojangMappings()
+		modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	} else {
+		implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	}
+}
+
+processResources {
+	def props = [version: project.mod_version, mc: mc, java: javaVersion]
+	inputs.properties props
+	filesMatching("fabric.mod.json") {
+		expand props
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = javaVersion
+}

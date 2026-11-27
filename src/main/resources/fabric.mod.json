@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "discordemojis",
+  "version": "${version}",
+  "name": "Discord Emojis",
+  "description": "Type :emoji: in chat to show Discord emojis. By concurrent",
+  "authors": [
+    "concurrent"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "mixins": [
+    "discordemojis.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.17.0",
+    "minecraft": "${mc}",
+    "java": ">=${java}"
+  },
+  "icon": "assets/discordemojis/icon.png"
+}

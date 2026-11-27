@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "package": "dev.concurrent.discordemojis.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["ChatComponentMixin", "CommandSuggestionsMixin"],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
